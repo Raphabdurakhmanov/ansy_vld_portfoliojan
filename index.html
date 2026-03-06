@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Портфолио — Писаченко Анастасия</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --lime:#c8e600; --dark:#1e1e1e; --darker:#141414; --card:#252525; --text:#e8e8e8; --muted:#aaa; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--darker);color:var(--text);font-family:'Montserrat',sans-serif;overflow-x:hidden;}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(20,20,20,0.93);backdrop-filter:blur(8px);border-bottom:1px solid #2a2a2a;display:flex;align-items:center;justify-content:space-between;padding:14px 48px;}
+  nav .logo{display:flex;gap:5px;flex-direction:column;}
+  nav .logo span{width:16px;height:16px;background:#333;display:block;}
+  nav .logo span:nth-child(2){background:#fff;}
+  nav .logo span:nth-child(3){background:var(--lime);}
+  nav ul{list-style:none;display:flex;gap:36px;}
+  nav ul li a{color:var(--muted);text-decoration:none;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;transition:color .2s;position:relative;}
+  nav ul li a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--lime);transition:width .3s;}
+  nav ul li a:hover,nav ul li a.active{color:var(--lime);}
+  nav ul li a:hover::after,nav ul li a.active::after{width:100%;}
+
+  #hero{min-height:100vh;display:flex;align-items:stretch;padding-top:60px;}
+  .hero-sidebar{width:80px;background:var(--dark);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;overflow:hidden;}
+  .lime-bar{position:absolute;left:0;right:0;height:80px;top:50%;transform:translateY(-50%);background:var(--lime);z-index:1;}
+  .hero-sidebar-full{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:0.12em;writing-mode:vertical-rl;transform:rotate(180deg);line-height:1;position:relative;z-index:2;padding:16px 0;display:flex;align-items:center;}
+  .dark-letter{color:var(--text);}
+  .lime-letter{color:var(--darker);}
+  .hero-photo{width:280px;flex-shrink:0;overflow:hidden;}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%);display:block;}
+  .hero-content{flex:1;display:flex;flex-direction:column;justify-content:center;padding:80px 80px 80px 60px;}
+  .hero-role{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,5.5vw,96px);letter-spacing:0.18em;color:var(--lime);line-height:1;margin-bottom:24px;white-space:nowrap;}
+  .hero-name{font-size:18px;font-weight:300;color:#ccc;letter-spacing:0.05em;}
+  .hero-name strong{font-size:26px;font-weight:700;color:#fff;display:block;margin-top:4px;}
+
+  .section-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--lime);font-weight:600;margin-bottom:8px;}
+  .section-mega-title{font-family:'Bebas Neue',sans-serif;font-size:100px;line-height:0.9;color:#fff;margin-bottom:50px;}
+  .section-mega-title span{color:var(--lime);}
+
+  #about{display:grid;grid-template-columns:1fr 420px;gap:80px;align-items:start;padding:100px 80px;max-width:1400px;margin:0 auto;}
+  .about-bio{font-size:15px;line-height:1.8;color:#ccc;margin-bottom:32px;}
+  .about-bio a{color:var(--lime);text-decoration:none;}
+  .about-meta{font-size:14px;color:var(--muted);line-height:2;margin-bottom:40px;}
+  .interests-title{font-size:22px;font-weight:700;color:#fff;margin-bottom:20px;}
+  .interest-item{font-size:14px;line-height:1.9;color:#ccc;margin-bottom:12px;}
+  .interest-item a{color:var(--lime);text-decoration:none;}
+  .about-photo{position:sticky;top:100px;}
+  .about-photo img{width:100%;height:500px;object-fit:cover;filter:grayscale(100%);}
+
+  #skills{background:var(--dark);padding:100px 80px;}
+  .skills-wrapper{max-width:1400px;margin:0 auto;position:relative;}
+  .timeline{position:relative;margin-bottom:70px;}
+  .timeline-line{position:absolute;top:28px;left:0;right:0;height:2px;background:#333;}
+  .timeline-track{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;}
+  .timeline-item{text-align:center;}
+  .timeline-year{font-size:15px;font-weight:700;color:var(--lime);margin-bottom:16px;}
+  .timeline-dot{width:14px;height:14px;border:2px solid var(--lime);background:var(--dark);border-radius:2px;margin:0 auto 16px;position:relative;z-index:2;}
+  .timeline-desc{font-size:12px;color:#aaa;line-height:1.7;}
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:60px;align-items:start;}
+  .skills-col-title{font-size:20px;font-weight:700;color:#fff;margin-bottom:24px;}
+  .skill-item{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:14px;color:#ccc;}
+  .skill-dot{width:12px;height:12px;background:var(--lime);flex-shrink:0;}
+  .skill-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+  .skill-bar-label{font-size:13px;color:#ccc;width:180px;flex-shrink:0;}
+  .skill-bar-track{flex:1;height:8px;background:#333;position:relative;}
+  .skill-bar-fill{position:absolute;top:0;left:0;height:100%;background:var(--lime);width:0%;transition:width 1.2s ease;}
+  .skills-text-block{font-size:13px;color:#aaa;line-height:1.8;}
+  .big-bg-label{font-family:'Bebas Neue',sans-serif;font-size:100px;color:rgba(200,230,0,0.05);position:absolute;right:0;bottom:-20px;pointer-events:none;white-space:nowrap;}
+
+  #projects{padding:100px 80px;background:var(--darker);}
+  .projects-wrapper{max-width:1400px;margin:0 auto;}
+  .projects-intro{display:grid;grid-template-columns:340px 1fr;gap:60px;margin-bottom:60px;}
+  .projects-desc{font-size:14px;line-height:1.9;color:#ccc;}
+  .projects-desc a{color:var(--lime);text-decoration:none;}
+  .projects-list-items{list-style:none;font-size:13px;color:#aaa;line-height:2.2;}
+  .projects-list-items li::before{content:'• ';color:var(--lime);}
+  .projects-list-items a{color:var(--lime);text-decoration:none;}
+  .projects-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .project-card{background:var(--card);overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s;border:1px solid transparent;}
+  .project-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(200,230,0,0.12);border-color:var(--lime);}
+  .project-card-img{width:100%;aspect-ratio:4/3;overflow:hidden;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:11px;color:#444;}
+  .project-card-img img{width:100%;height:100%;object-fit:cover;}
+  .project-card-body{padding:16px 18px;}
+  .project-card-title{font-size:13px;font-weight:700;color:var(--lime);margin-bottom:6px;line-height:1.4;}
+  .project-card-sub{font-size:11px;color:#888;line-height:1.6;}
+  .projects-bottom-label{margin-top:60px;font-family:'Bebas Neue',sans-serif;font-size:110px;color:var(--lime);line-height:1;}
+  .projects-bottom-label span{color:#fff;}
+
+  #works{background:var(--dark);padding:100px 80px;}
+  .works-wrapper{max-width:1400px;margin:0 auto;}
+  .works-layout{display:grid;grid-template-columns:1fr 400px;gap:60px;align-items:start;}
+  .works-section-title{font-size:13px;color:var(--lime);font-weight:600;margin-bottom:16px;letter-spacing:0.1em;text-transform:uppercase;}
+  .collage-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:32px;}
+  .collage-item{aspect-ratio:3/4;background:#2a2a2a;overflow:hidden;cursor:pointer;transition:transform .2s;border:1px solid transparent;}
+  .collage-item:hover{transform:scale(1.03);border-color:var(--lime);}
+  .collage-item img{width:100%;height:100%;object-fit:cover;}
+  .menu-items-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .menu-card{background:#222;aspect-ratio:3/4;overflow:hidden;cursor:pointer;transition:transform .2s;border:1px solid transparent;display:flex;align-items:center;justify-content:center;}
+  .menu-card:hover{transform:scale(1.04);border-color:var(--lime);}
+  .works-mega-title{font-family:'Bebas Neue',sans-serif;font-size:80px;line-height:.95;margin-bottom:30px;}
+  .works-mega-title span{color:var(--lime);}
+  .gd-desc{font-size:13px;color:#aaa;line-height:1.8;margin-bottom:32px;}
+  .poster-wrap{width:100%;max-width:200px;aspect-ratio:2/3;overflow:hidden;cursor:pointer;transition:transform .3s;border:1px solid transparent;margin-bottom:32px;}
+  .poster-wrap:hover{transform:scale(1.04);border-color:var(--lime);}
+  .poster-wrap img{width:100%;height:100%;object-fit:cover;}
+  .logos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:32px;}
+  .logo-card{background:#fff;padding:14px;display:flex;align-items:center;justify-content:center;aspect-ratio:1;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+  .logo-card:hover{transform:scale(1.06);box-shadow:0 8px 30px rgba(200,230,0,0.25);}
+  .poly-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .poly-card{background:#222;aspect-ratio:1;overflow:hidden;cursor:pointer;transition:transform .2s;border:1px solid transparent;display:flex;align-items:center;justify-content:center;font-size:9px;color:#444;text-align:center;}
+  .poly-card:hover{transform:scale(1.04);border-color:var(--lime);}
+  .poly-card img{width:100%;height:100%;object-fit:cover;}
+
+  #contact{padding:100px 80px;}
+  .contact-wrapper{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;}
+  .contact-mega-title{font-family:'Bebas Neue',sans-serif;font-size:90px;line-height:.95;color:var(--lime);margin-bottom:10px;}
+  .contact-mega-title span{color:#fff;}
+  .contact-subtitle{font-size:14px;color:#aaa;margin-bottom:40px;}
+  .contact-item{margin-bottom:20px;}
+  .contact-label{font-size:12px;font-weight:700;color:var(--lime);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:4px;}
+  .contact-value{font-size:16px;color:#fff;font-weight:500;}
+  .contact-value a{color:#fff;text-decoration:none;transition:color .2s;}
+  .contact-value a:hover{color:var(--lime);}
+  .contact-location{font-size:14px;color:#888;margin-top:8px;}
+  .qr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .qr-item{text-align:center;}
+  .qr-box{width:100%;aspect-ratio:1;background:#fff;margin-bottom:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s;}
+  .qr-box:hover{transform:scale(1.04);}
+  .qr-label{font-size:12px;font-weight:700;color:var(--lime);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:2px;}
+  .qr-handle{font-size:12px;color:#888;}
+  .quote-block{margin-top:40px;padding:28px 32px;border-left:3px solid var(--lime);background:rgba(200,230,0,0.04);}
+  .quote-text{font-size:15px;color:#ccc;line-height:1.8;font-style:italic;margin-bottom:12px;}
+  .quote-author{font-size:13px;color:var(--lime);font-weight:600;}
+  .cta-buttons{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap;}
+  .btn-p{display:inline-block;background:var(--lime);color:#111;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:16px 32px;text-decoration:none;transition:opacity .2s;}
+  .btn-p:hover{opacity:.8;}
+  .btn-o{display:inline-block;border:2px solid var(--lime);color:var(--lime);font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:14px 32px;text-decoration:none;transition:all .2s;}
+  .btn-o:hover{background:var(--lime);color:#111;}
+  .btn-m{display:inline-block;border:2px solid #555;color:#888;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:14px 32px;text-decoration:none;transition:all .2s;}
+  .btn-m:hover{border-color:var(--lime);color:var(--lime);}
+
+  footer{background:#0e0e0e;padding:30px 80px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #222;}
+  footer .f-name{font-size:13px;color:#555;}
+  footer .f-role{font-size:12px;color:var(--lime);letter-spacing:0.15em;text-transform:uppercase;}
+  footer .f-dots{display:flex;flex-direction:column;gap:4px;}
+  footer .f-dots span{width:14px;height:14px;background:#2a2a2a;display:block;}
+  footer .f-dots span:nth-child(2){background:#fff;}
+  footer .f-dots span:nth-child(3){background:var(--lime);}
+
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:1000;display:none;align-items:center;justify-content:center;cursor:pointer;}
+  .modal-overlay.open{display:flex;}
+  .modal-img{max-width:90vw;max-height:90vh;object-fit:contain;cursor:default;}
+  .modal-close{position:fixed;top:24px;right:32px;font-size:36px;color:var(--lime);cursor:pointer;font-family:'Bebas Neue',sans-serif;z-index:1001;}
+
+  .fade-in{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+  .fade-in.visible{opacity:1;transform:translateY(0);}
+  .s1{transition-delay:.1s;}.s2{transition-delay:.2s;}.s3{transition-delay:.3s;}.s4{transition-delay:.4s;}
+
+  @media(max-width:1100px){.projects-cards{grid-template-columns:repeat(2,1fr);}.works-layout{grid-template-columns:1fr;}}
+  @media(max-width:900px){nav{padding:12px 20px;}nav ul{gap:12px;}nav ul li a{font-size:9px;}#about{grid-template-columns:1fr;padding:60px 24px;}#skills,#projects,#works,#contact{padding:60px 24px;}.contact-wrapper{grid-template-columns:1fr;}.projects-intro{grid-template-columns:1fr;}.section-mega-title{font-size:56px;}.projects-bottom-label{font-size:60px;}footer{padding:24px;}}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="logo"><span></span><span></span><span></span></div>
+  <ul>
+    <li><a href="#hero" class="active">Кто я</a></li>
+    <li><a href="#skills">Опыт, навыки, умения</a></li>
+    <li><a href="#projects">Мои проекты</a></li>
+    <li><a href="#works">Мои работы</a></li>
+    <li><a href="#contact">Связь со мной</a></li>
+  </ul>
+</nav>
+
+<section id="hero" style="padding:0;max-width:none;">
+  <div class="hero-sidebar">
+    <div class="lime-bar"></div>
+    <span class="hero-sidebar-full">
+      <span class="dark-letter">П</span><span class="dark-letter">О</span><span class="dark-letter">Р</span><span class="dark-letter">Т</span><span class="lime-letter">Ф</span><span class="dark-letter">О</span><span class="dark-letter">Л</span><span class="dark-letter">И</span><span class="dark-letter">О</span>
+    </span>
+  </div>
+  <div class="hero-photo">
+    <img src="img/hero.jpg" alt="Анастасия Писаченко">
+  </div>
+  <div class="hero-content">
+    <div class="hero-role fade-in">А р х и т е к т о р</div>
+    <div class="hero-name fade-in s2">
+      Писаченко
+      <strong>Анастасия</strong>
+    </div>
+  </div>
+</section>
+
+<div id="about">
+  <div class="about-left">
+    <div class="section-label fade-in">Кто я</div>
+    <div class="section-mega-title fade-in" style="font-size:90px;margin-bottom:40px;">КТО <span>Я.</span></div>
+    <p class="about-bio fade-in">Меня зовут <a href="#contact">Анастасия</a>. Я амбициозный дипломированный архитектор и графический дизайнер. Имею опыт обучения более 3 лет в <a href="#projects">создании концепций зданий</a>, их <a href="#projects">системы</a> и <a href="#projects">визуализации</a>. Так же создаю работы по <a href="#works">графическому дизайну</a> и <a href="#works">3D-моделированию</a>. В процессе осознания своих способностей выбрала профессию архитектора, который мыслит не зданием, а системой.</p>
+    <div class="about-meta fade-in s1">06.02.2005 г.<br>Ташкент, Узбекистан</div>
+    <div class="interests-title fade-in s2">Личные интересы</div>
+    <div class="interest-item fade-in s2">В первую очередь считаю, что <a href="#">спорт</a> — это часть моего образа жизни. Хожу в тренажёрный зал, практикую калистенику, катаюсь на велосипеде и лонгборде свободно. С детства занималась лёгкой атлетикой, что сформировало дисциплину и любовь к движению.</div>
+    <div class="interest-item fade-in s3">Так же <a href="#">чтение и коллекционирование книг</a>. Увлекаюсь <a href="#">фотографией и видеомонтажом</a> (в стадии развития навыка).</div>
+    <div class="interest-item fade-in s3"><a href="#">Музыка</a> занимает особое место — пою на русском, английском, французском и испанском языках.</div>
+    <div class="interest-item fade-in s4">Интересуюсь <a href="#">нумизматикой</a> (в коллекции монеты более чем из 10 стран), плюс ко всему <a href="#">сникерхэд</a> тот ещё.</div>
+    <div class="interest-item fade-in s4">Бывало рисовала <a href="#">граффити</a> на улицах и дома.</div>
+  </div>
+  <div class="about-photo fade-in s2">
+    <img src="img/about.jpg" alt="Анастасия">
+  </div>
+</div>
+
+<div id="skills">
+  <div class="skills-wrapper">
+    <div class="section-label fade-in">Опыт, навыки, качества</div>
+    <div class="section-mega-title fade-in" style="font-size:80px;margin-bottom:50px;">Образование</div>
+    <div class="timeline fade-in">
+      <div class="timeline-line"></div>
+      <div class="timeline-track">
+        <div class="timeline-item"><div class="timeline-year">2011–2022</div><div class="timeline-dot"></div><div class="timeline-desc">СГОШ №-37<br>(11 лет обучения, г. Самарканд)</div></div>
+        <div class="timeline-item"><div class="timeline-year">2021</div><div class="timeline-dot"></div><div class="timeline-desc">Сертификат IELTS<br>(Общий балл: 6.0)</div></div>
+        <div class="timeline-item"><div class="timeline-year">2021–2022</div><div class="timeline-dot"></div><div class="timeline-desc">Курс «Компьютерная грамотность», «Графический дизайн» и «3D моделирование» в WePro (г. Самарканд)</div></div>
+        <div class="timeline-item"><div class="timeline-year">2022–2026</div><div class="timeline-dot"></div><div class="timeline-desc">Bucheon University in Tashkent (BUT): архитектура (бакалавриат)</div></div>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <div class="fade-in">
+        <div class="skills-col-title">Профессиональные навыки</div>
+        <div class="skill-item"><span class="skill-dot"></span>Autodesk AutoCAD</div>
+        <div class="skill-item"><span class="skill-dot"></span>Autodesk Revit</div>
+        <div class="skill-item"><span class="skill-dot"></span>SketchUp</div>
+        <div class="skill-item"><span class="skill-dot"></span>Enscape</div>
+        <div class="skill-item"><span class="skill-dot"></span>Lumion</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#555"></span>Autodesk 3D Max</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#555"></span>Figma</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#555"></span>CapCut</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#555"></span>Adobe Photoshop</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#555"></span>Adobe Illustrator</div>
+      </div>
+      <div class="fade-in s2">
+        <div class="skills-col-title">Доп. компетенции</div>
+        <div class="skills-text-block">Свободное владение русским языком (носитель) и английским языком на уровне B2. Уверенные навыки подготовки и проведения презентаций проектов. Макетирование и сборка архитектурных моделей; чтение и анализ архитектурных чертежей; разработка дизайна интерьеров.<br><br>Навыки фотографии, создание коллажей и ретушь. Графический дизайн (создание меню, логотипов, постеров и др).</div>
+      </div>
+      <div class="fade-in s3">
+        <div class="skills-col-title">Личные качества</div>
+        <div class="skill-bar-row"><span class="skill-bar-label">Способность быстро обучаться</span><div class="skill-bar-track"><div class="skill-bar-fill" data-w="90%"></div></div></div>
+        <div class="skill-bar-row"><span class="skill-bar-label">Ответственность</span><div class="skill-bar-track"><div class="skill-bar-fill" data-w="95%"></div></div></div>
+        <div class="skill-bar-row"><span class="skill-bar-label">Многозадачность</span><div class="skill-bar-track"><div class="skill-bar-fill" data-w="85%"></div></div></div>
+        <div class="skill-bar-row"><span class="skill-bar-label">Умение работать в команде</span><div class="skill-bar-track"><div class="skill-bar-fill" data-w="80%"></div></div></div>
+        <div class="skill-bar-row"><span class="skill-bar-label">Системность</span><div class="skill-bar-track"><div class="skill-bar-fill" data-w="88%"></div></div></div>
+        <div class="skill-bar-row"><span class="skill-bar-label">Коммуникабельность</span><div class="skill-bar-track"><div class="skill-bar-fill" data-w="90%"></div></div></div>
+        <div class="skill-bar-row"><span class="skill-bar-label">Самостоятельность</span><div class="skill-bar-track"><div class="skill-bar-fill" data-w="92%"></div></div></div>
+        <div class="skill-bar-row"><span class="skill-bar-label">Отзывчивость</span><div class="skill-bar-track"><div class="skill-bar-fill" data-w="85%"></div></div></div>
+        <div class="skill-bar-row"><span class="skill-bar-label">Пунктуальность</span><div class="skill-bar-track"><div class="skill-bar-fill" data-w="88%"></div></div></div>
+        <div class="skill-bar-row"><span class="skill-bar-label">Требовательность</span><div class="skill-bar-track"><div class="skill-bar-fill" data-w="75%"></div></div></div>
+      </div>
+    </div>
+    <div class="big-bg-label">ОПЫТ НАВЫКИ КАЧЕСТВА.</div>
+  </div>
+</div>
+
+<div id="projects">
+  <div class="projects-wrapper">
+    <div class="section-label fade-in">Мои проекты</div>
+    <div class="section-mega-title fade-in">МОИ <span>ПРОЕКТЫ.</span></div>
+    <div class="projects-intro">
+      <div>
+        <p class="projects-desc fade-in" style="font-size:13px;color:#666;margin-bottom:8px;">Цикл учебных проектов 2022–2026 (1,2,3,4 курсы)</p>
+        <p class="projects-desc fade-in">В течение трёх курсов обучения разрабатывала архитектурные проекты <a href="#">частных жилых домов</a>, <a href="#">офисных зданий</a>, <a href="#">торговых центров</a> и <a href="#">авторские курсовые проекты</a>, выполняя их с нуля на основе реальных городских территорий.</p>
+      </div>
+      <div class="fade-in s2">
+        <p style="font-size:14px;color:#ccc;margin-bottom:12px;">Работа включала в себя:</p>
+        <ul class="projects-list-items">
+          <li>анализ участка</li><li>формирование концепции</li>
+          <li>поэтажную разработку функциональных решений</li>
+          <li>выполнение чертежей</li><li>создание визуализаций</li>
+          <li>сборку архитектурных планшетов (клаузур)</li>
+          <li>видеопрезентацию</li><li>сборку полноценных макетов</li>
+        </ul>
+      </div>
+    </div>
+    <div class="projects-cards fade-in s2">
+      <div class="project-card" onclick="openModal('img/proj1_new.png')">
+        <div class="project-card-img"><img src="img/proj1_new.png" alt="Частный дом"></div>
+        <div class="project-card-body">
+          <div class="project-card-title">Частный дом в Autodesk Revit</div>
+          <div class="project-card-sub">Жилой дом · Revit · 3D визуализация</div>
+          <div style="margin-top:8px;">
+            <img src="img/house_model2.png" onclick="event.stopPropagation();openModal('img/house_model2.png')" style="width:100%;aspect-ratio:4/3;object-fit:cover;cursor:pointer;opacity:.85;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.85'">
+          </div>
+        </div>
+      </div>
+      <div class="project-card" onclick="openModal('img/jsi_panel.png')">
+        <div class="project-card-img"><img src="img/jsi_panel2.png" alt="JSI планшет"></div>
+        <div class="project-card-body">
+          <div class="project-card-title">Курсовой проект офиса «JSI Games Corporation»</div>
+          <div class="project-card-sub">Офисное здание · AutoCAD · Revit</div>
+          <div style="margin-top:8px;">
+            <img src="img/proj2.jpg" onclick="event.stopPropagation();openModal('img/proj2.jpg')" style="width:100%;aspect-ratio:16/9;object-fit:cover;cursor:pointer;opacity:.85;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.85'">
+          </div>
+          <a href="https://disk.yandex.ru/d/WlzVnMRIJbu5XQ" target="_blank" onclick="event.stopPropagation()" style="display:inline-block;margin-top:14px;padding:10px 24px;border:1px solid var(--lime);color:var(--lime);font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all .2s;" onmouseover="this.style.background='var(--lime)';this.style.color='#111'" onmouseout="this.style.background='transparent';this.style.color='var(--lime)'">Полная версия →</a>
+        </div>
+      </div>
+      <div class="project-card" onclick="openModal('img/cafe_model.png')">
+        <div class="project-card-img"><img src="img/cafe_model.png" alt="Кафе Gempot модель"></div>
+        <div class="project-card-body">
+          <div class="project-card-title">Кафе «Gempot» в Autodesk Revit</div>
+          <div class="project-card-sub">Общественное здание · Revit · Enscape</div>
+          <div style="margin-top:8px;">
+            <img src="img/proj3.jpg" onclick="event.stopPropagation();openModal('img/proj3.jpg')" style="width:100%;aspect-ratio:4/3;object-fit:cover;cursor:pointer;opacity:.85;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.85'">
+          </div>
+        </div>
+      </div>
+      <div class="project-card" onclick="openModal('img/proj4_new.jpg')">
+        <div class="project-card-img"><img src="img/proj4_new.jpg" alt="AEON Mall"></div>
+        <div class="project-card-body">
+          <div class="project-card-title">Парный курсовой проект ТРЦ «AEON Outlet Mall»</div>
+          <div class="project-card-sub">Торговый центр · Revit · Lumion</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px;">
+            <img src="img/proj4_c.jpg" onclick="event.stopPropagation();openModal('img/proj4_c.jpg')" style="width:100%;aspect-ratio:4/3;object-fit:cover;cursor:pointer;transition:opacity .2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+            <img src="img/proj4_d.jpg" onclick="event.stopPropagation();openModal('img/proj4_d.jpg')" style="width:100%;aspect-ratio:4/3;object-fit:cover;cursor:pointer;transition:opacity .2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+            <img src="img/proj4_e.jpg" onclick="event.stopPropagation();openModal('img/proj4_e.jpg')" style="width:100%;aspect-ratio:4/3;object-fit:cover;cursor:pointer;transition:opacity .2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:24px;" class="fade-in s3">
+      <div class="project-card" style="display:grid;grid-template-columns:1fr 1fr;">
+        <div class="project-card-img" style="aspect-ratio:unset;min-height:200px;cursor:pointer;" onclick="openModal('img/diploma.jpg')"><img src="img/diploma.jpg" alt="Revil Complex аэро"></div>
+        <div class="project-card-img" style="aspect-ratio:unset;min-height:200px;cursor:pointer;border-left:2px solid #1a1a1a;" onclick="openModal('img/revil_panel.png')"><img src="img/revil_panel.png" alt="Revil планшет"></div>
+        <div class="project-card-body" style="padding:24px 28px;grid-column:1/-1;">
+          <div class="project-card-title" style="font-size:18px;margin-bottom:8px;">Курсовой дипломный проект «Revil Complex»</div>
+          <div class="project-card-sub" style="font-size:13px;">Многофункциональный комплекс · полная концепция · 3D модель · планшет · видеопрезентация</div>
+          <a href="https://disk.yandex.ru/d/b3o-Z6aSqVl27Q" target="_blank" style="display:inline-block;margin-top:14px;padding:10px 24px;border:1px solid var(--lime);color:var(--lime);font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all .2s;" onmouseover="this.style.background='var(--lime)';this.style.color='#111'" onmouseout="this.style.background='transparent';this.style.color='var(--lime)'">Полная версия →</a>
+        </div>
+      </div>
+    </div>
+    <div class="projects-bottom-label fade-in"><span>МОИ </span>ПРОЕКТЫ.</div>
+  </div>
+</div>
+
+<div id="works">
+  <div class="works-wrapper">
+    <div class="section-label fade-in">Мои работы</div>
+    <div class="works-layout">
+      <div>
+        <div class="works-section-title fade-in">Иллюстрации и коллажи</div>
+        <div class="collage-grid fade-in">
+          <div class="collage-item" onclick="openModal('img/collage6.jpg')"><img src="img/collage6.jpg" alt="коллаж"></div>
+          <div class="collage-item" onclick="openModal('img/collage2.jpg')"><img src="img/collage2.jpg" alt="коллаж"></div>
+          <div class="collage-item" onclick="openModal('img/collage3.jpg')"><img src="img/collage3.jpg" alt="коллаж"></div>
+          <div class="collage-item" onclick="openModal('img/collage7.jpg')"><img src="img/collage7.jpg" alt="коллаж"></div>
+          <div class="collage-item" onclick="openModal('img/collage4.jpg')"><img src="img/collage4.jpg" alt="коллаж"></div>
+          <div class="collage-item" onclick="openModal('img/collage5.jpg')"><img src="img/collage5.jpg" alt="коллаж"></div>
+          <div class="collage-item" onclick="openModal('img/poster.jpg')"><img src="img/poster.jpg" alt="постер"></div>
+        </div>
+        <div class="fade-in s1">
+          <div class="works-section-title">Дизайн меню для кофейни и пекарни «Eclair»</div>
+          <div class="menu-items-grid">
+            <div class="menu-card" onclick="openModal('img/eclair_cover-1.png')"><img src="img/eclair_cover-1.png" alt="Eclair обложка" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="menu-card" onclick="openModal('img/eclair_ru-1.png')"><img src="img/eclair_ru-1.png" alt="Меню RU" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="menu-card" onclick="openModal('img/eclair_en-1.png')"><img src="img/eclair_en-1.png" alt="Menu EN" style="width:100%;height:100%;object-fit:cover;"></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="works-mega-title fade-in">МОИ <span>РАБОТЫ.</span></div>
+        <div class="section-label fade-in" style="font-size:15px;margin-bottom:16px;">Графический дизайн</div>
+        <p class="gd-desc fade-in s1">Работы сделаны в программах Figma, Adobe Photoshop и Adobe Illustrator. Логотипы созданы для учебных проектов в университете и на курсах графического дизайна.</p>
+        <div class="works-section-title fade-in s2">Постер</div>
+        <div class="poster-wrap fade-in s2" onclick="openModal('img/poster.jpg')">
+          <img src="img/poster.jpg" alt="Plastic Not So Fantastic">
+        </div>
+        <div class="works-section-title fade-in s2">Логотипы</div>
+        <div class="logos-grid fade-in s3">
+          <div class="logo-card" onclick="openModal('img/logo_jsi.png')"><img src="img/logo_jsi.png" alt="JSI" style="width:100%;height:100%;object-fit:contain;"></div>
+          <div class="logo-card" onclick="openModal('img/logo_aeon.png')"><img src="img/logo_aeon.png" alt="AEON" style="width:100%;height:100%;object-fit:contain;"></div>
+          <div class="logo-card" onclick="openModal('img/logo_revil.png')"><img src="img/logo_revil.png" alt="Revil" style="width:100%;height:100%;object-fit:contain;"></div>
+        </div>
+        <div class="works-section-title fade-in s3">Полиграфия</div>
+        <div class="poly-grid fade-in s4">
+          <div class="poly-card" onclick="openModal('img/poly_sign.jpg')"><img src="img/poly_sign.jpg" alt="наружная реклама"></div>
+          <div class="poly-card" onclick="openModal('img/poly_cases.jpg')"><img src="img/poly_cases.jpg" alt="мерч чехлы"></div>
+          <div class="poly-card" onclick="openModal('img/poly_inkwell2.jpg')"><img src="img/poly_inkwell2.jpg" alt="Inkwell вывеска 2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="contact">
+  <div class="contact-wrapper">
+    <div>
+      <div class="section-label fade-in">Связь со мной</div>
+      <div class="contact-mega-title fade-in">СВЯЗЬ <span>СО<br>МНОЙ.</span></div>
+      <p class="contact-subtitle fade-in s1">Обращайтесь ко мне по интересующим рабочим вопросам любым удобным способом.</p>
+      <div class="contact-item fade-in s2"><div class="contact-label">Телефон</div><div class="contact-value"><a href="tel:+998931354323">+99893 135-43-23</a></div></div>
+      <div class="contact-item fade-in s2"><div class="contact-label">Имя</div><div class="contact-value">Писаченко Анастасия</div></div>
+      <div class="contact-location fade-in s2">Ташкент, Узбекистан</div>
+      <div class="quote-block fade-in s3">
+        <div class="quote-text">«Улыбка благодарного человека одинакова, будь он богат или беден.»</div>
+        <div class="quote-author">— Шигеру Бан</div>
+      </div>
+    </div>
+    <div class="fade-in s2">
+      <div class="qr-grid">
+        <div class="qr-item">
+          <div class="qr-box" onclick="window.open('mailto:anni.neox@gmail.com')"><img src="img/qr_gmail.png" style="width:100%;height:100%;object-fit:contain;padding:6px;"></div>
+          <div class="qr-label">Почта</div><div class="qr-handle"><a href="mailto:anni.neox@gmail.com" style="color:#888;text-decoration:none;">anni.neox@gmail.com</a></div>
+        </div>
+        <div class="qr-item">
+          <div class="qr-box" onclick="window.open(https://t.me/ansy_vld)"><img src="img/qr_telegram.png" style="width:100%;height:100%;object-fit:contain;padding:6px;"></div>
+          <div class="qr-label">Telegram</div><div class="qr-handle"><a href="https://t.me/ansy__vld" target="_blank" style="color:#888;text-decoration:none;">@ansy__vld</a></div>
+        </div>
+        <div class="qr-item">
+          <div class="qr-box" onclick="window.open('https://wa.me/998931354323')"><img src="img/qr_whatsapp.png" style="width:100%;height:100%;object-fit:contain;padding:6px;"></div>
+          <div class="qr-label">WhatsApp</div><div class="qr-handle" style="color:#888;">Р. Anastasia</div>
+        </div>
+      </div>
+      <div class="cta-buttons fade-in s4">
+        <a href="mailto:anni.neox@gmail.com" class="btn-p">Написать на почту</a>
+        <a href="https://t.me/ansy__vld" target="_blank" class="btn-o">Telegram</a>
+        <a href="https://wa.me/998931354323" target="_blank" class="btn-m">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div><div class="f-name">Писаченко Анастасия © 2026</div><div class="f-role">Архитектор · Графический дизайнер</div></div>
+  <div class="f-dots"><span></span><span></span><span></span></div>
+  <div style="font-size:11px;color:#333;letter-spacing:0.08em;">made by Raph</div>
+</footer>
+
+<div class="modal-overlay" id="modal" onclick="closeModal()">
+  <div class="modal-close" onclick="closeModal()">✕</div>
+  <img class="modal-img" id="modal-img" src="" alt="" onclick="event.stopPropagation()">
+</div>
+
+<script>
+  window.addEventListener('scroll',()=>{
+    let cur='';
+    document.querySelectorAll('[id]').forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id;});
+    document.querySelectorAll('nav ul li a').forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+cur)a.classList.add('active');});
+  });
+  const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08});
+  document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+  const bio=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.querySelectorAll('.skill-bar-fill').forEach(b=>{const w=b.getAttribute('data-w');b.style.width='0%';setTimeout(()=>{b.style.width=w;},150);});bio.unobserve(x.target);}});},{threshold:0.2});
+  document.querySelectorAll('.skills-grid').forEach(g=>bio.observe(g));
+  document.querySelectorAll('#hero .fade-in').forEach((el,i)=>setTimeout(()=>el.classList.add('visible'),300+i*200));
+  function openModal(src){document.getElementById('modal-img').src=src;document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden';}
+  function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>
